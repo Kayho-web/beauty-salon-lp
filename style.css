@@ -1,0 +1,285 @@
+/* =====================
+   リセット
+===================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =====================
+   全体
+===================== */
+body {
+  font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+  color: #333;
+  background: #faf8f4;
+  line-height: 1.7;
+}
+
+/* =====================
+   ヘッダー
+===================== */
+.header {
+  background: #fff;
+  border-bottom: 1px solid #eee;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+}
+
+.header-inner {
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.nav ul {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+}
+
+.nav a {
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+}
+
+.nav a:hover {
+  color: #b9a88f;
+}
+
+/* =====================
+   ヒーロー
+===================== */
+.hero {
+  height: 100vh;
+  padding-top: 80px;
+  background: url("images/hero.jpg") center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-text {
+  width: 1000px;
+  max-width: 95%;
+  padding: 50px 60px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(8px);
+}
+
+.hero-text h2 {
+  font-size: 44px;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+  color: #2f2f2f;
+  margin-bottom: 16px;
+}
+
+.hero-text p {
+  font-size: 14px;
+  letter-spacing: 0.15em;
+  color: #666;
+  margin-bottom: 25px;
+}
+
+/* =====================
+   ボタン
+===================== */
+.btn {
+  display: inline-block;
+  padding: 14px 36px;
+  background: linear-gradient(135deg, #d4b98c, #bfa36f);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 40px;
+  font-size: 14px;
+  letter-spacing: 0.15em;
+  transition: 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+/* =====================
+   セクション共通
+===================== */
+.section {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.section h2 {
+  margin-bottom: 30px;
+  font-size: 32px;
+}
+
+.bg {
+  background: #eee7db;
+}
+
+/* =====================
+   ABOUT
+===================== */
+#about p {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* =====================
+   MENU
+===================== */
+.menu-list {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+
+.menu-card {
+  background: #fff;
+  width: 260px;
+  padding: 30px 20px;
+  border-radius: 18px;
+  border: 1px solid #eee;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* =====================
+   STAFF
+===================== */
+.staff-list {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+
+.staff-card {
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.staff-card img {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+}
+
+.staff-card p {
+  margin-top: 10px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* =====================
+   フッター
+===================== */
+.footer {
+  background: #333;
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+}
+
+/* =====================
+   スマホ対応
+===================== */
+@media screen and (max-width: 768px) {
+
+  .header-inner {
+    padding: 15px 20px;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .nav ul {
+    gap: 12px;
+  }
+
+  .nav a {
+    font-size: 12px;
+  }
+
+  .hero {
+    height: 90vh;
+  }
+
+  .hero-text {
+    width: 90%;
+    padding: 25px 20px;
+  }
+
+  .hero-text h2 {
+    font-size: 22px;
+    line-height: 1.6;
+  }
+
+  .menu-list {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .staff-list {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .staff-card {
+    width: 85%;
+    max-width: 320px;
+    margin-bottom: 40px;
+  }
+
+  .staff-card img {
+    width: 120px;
+    height: 120px;
+  }
+
+}
+
+/* PCだけ改行を有効にする */
+.pc-only {
+  display: inline;
+}
+
+/* スマホでは改行を無効にする */
+@media screen and (max-width: 768px) {
+  .pc-only {
+    display: none;
+  }
+}
+/* ===== PCだけ自然改行に戻す（スマホは触らない） ===== */
+/* ===== Web版だけ STAFF文章を2行にする ===== */
+@media screen and (min-width: 769px) {
+  .staff-card {
+    width: 300px;  /* ← ここだけ変更 */
+  }
+
+  .staff-card p {
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+}
